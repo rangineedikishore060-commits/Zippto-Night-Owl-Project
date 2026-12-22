@@ -374,3 +374,206 @@ h1,h2,h3,p{margin:0}
 @media(max-width:1220px){.topbar-right{gap:9px}.upload-status{padding-left:23px;padding-right:23px}}
 @media(max-width:900px){.upload-status{padding-left:20px;padding-right:20px}.live-map{height:340px}}
 @media(max-width:600px){.topbar-right{gap:4px}.upload-trigger{font-size:0;width:31px;padding:0;justify-content:center}.upload-trigger svg{width:16px;height:16px}.upload-status{padding:8px 12px;font-size:9px}.live-map-card .card-header{display:block}.map-mode-switch{margin-top:10px;width:max-content}.live-map{height:285px;margin:0 8px}.map-legend{flex-wrap:wrap;gap:9px 13px;padding:9px 11px;font-size:8px}.map-empty{margin-left:0}}
+
+/* Executive readability */
+body{font-size:15px;line-height:1.5}
+.brand-product{font-size:10px}
+.workspace-label{font-size:11px}
+.nav-item{font-size:13px}
+.nav-item small{font-size:11px}
+.sidebar-insight b,.sidebar-foot b{font-size:12px}
+.sidebar-insight span:not(.live-dot),.sidebar-foot span:not(.avatar){font-size:11px}
+.breadcrumb{font-size:13px}
+.updated{font-size:12px}
+.filter-title{font-size:12px}
+.filter-select>span:first-child{font-size:11px}
+.select-wrap select{font-size:12px}
+.filter-reset,.date-range-filters{font-size:12px}
+.date-range-filters input{font-size:12px}
+.page-heading h1{font-size:28px}
+.page-heading p{font-size:14px;line-height:1.55}
+.eyebrow{font-size:10px}
+.date-chip,.button-outline{font-size:12px}
+.kpi-card{padding:15px 15px 13px}
+.kpi-top{font-size:12px}
+.kpi-value{font-size:26px;font-variant-numeric:tabular-nums;letter-spacing:-.6px}
+.kpi-delta{font-size:11px}
+.insight-banner b{font-size:14px}
+.insight-banner span{font-size:12px;line-height:1.5}
+.insight-banner button{font-size:12px}
+.card-header h2,.halo-main h2{font-size:15px}
+.card-header p{font-size:12px;line-height:1.45}
+.chart-legend,.bottom-legend{font-size:11px}
+.chart-tooltip{font-size:12px;line-height:1.45}
+.chart-footnote{font-size:11px}
+.service-legend{font-size:10px}
+.data-table{font-size:13px}
+.data-table thead th{font-size:10px}
+.data-table tbody td{font-size:13px;line-height:1.5}
+.service-table tbody td:first-child b{font-size:11px}
+.band-pill{font-size:9px}
+.badge-soft,.badge-positive,.badge-negative{font-size:10px}
+.small-overline{font-size:10px}
+.forecast-tag{font-size:10px}
+.forecast-summary{font-size:10px}
+.forecast-summary b{font-size:12px}
+.footer-note{font-size:11px}
+.economy-callout b{font-size:14px}
+.economy-callout>div>span{font-size:12px;line-height:1.5}
+.loss-badge{font-size:12px}
+.segmented button{font-size:11px}
+.waterfall-foot{font-size:11px}
+.allocation-amount{font-size:31px}
+.allocation-amount span{font-size:12px}
+.allocation-copy{font-size:12px;line-height:1.65}
+.allocation-row{font-size:12px}
+.allocation-note{font-size:10px}
+.city-select-label{font-size:12px}
+.heatmap-table{font-size:12px}
+.heatmap-table th{font-size:10px}
+.heatmap-table tbody th{font-size:12px}
+.heat-cell b{font-size:14px}
+.heat-cell span,.footnote-line{font-size:11px}
+.small-label{font-size:10px}
+.split-total strong{font-size:26px;font-variant-numeric:tabular-nums}
+.split-total>span:last-child{font-size:11px}
+.split-labels>span,.split-labels b{font-size:10px}
+.srm-box span,.srm-box small{font-size:10px;line-height:1.4}
+.baseline-wrap .data-table th,.baseline-wrap .data-table td{font-size:11px}
+.results-table tbody td:first-child>b{font-size:12px}
+.ci-cell{font-size:10px}
+.significance-note{font-size:10px;line-height:1.5}
+.novelty-conclusion{font-size:11px}
+.novelty-conclusion b{font-size:11px}
+.halo-main p{font-size:11px;line-height:1.5}
+.halo-result>span:not(.badge-soft){font-size:10px}
+.quality-stat strong{font-size:25px;font-variant-numeric:tabular-nums}
+.quality-stat small{font-size:11px}
+.cleaning-arrow{font-size:11px}
+.quality-note div span{font-size:11px}
+.quality-note div b{font-size:12px}
+.audit-table tbody td{font-size:11px;line-height:1.55}
+.issue-number{font-size:10px}
+.quality-method b{font-size:12px}
+.quality-method span{font-size:11px;line-height:1.65}
+.question-count strong{font-size:17px}
+.question-count span{font-size:9px}
+.questions-intro-copy b{font-size:12px}
+.questions-intro-copy span{font-size:11px;line-height:1.5}
+.search-field input{font-size:12px}
+.questions-table-head{font-size:10px}
+.q-number{font-size:12px}
+.q-text{font-size:13px;line-height:1.55}
+.q-answer{font-size:13px;line-height:1.55}
+.query-header{font-size:10px}
+.copy-button{font-size:10px}
+.query-panel pre{font-size:11px;line-height:1.65}
+.questions-foot{font-size:10px}
+.empty-search{font-size:12px}
+.memo-brand{font-size:12px}
+.memo-brand>span:last-child{font-size:10px}
+.memo-date{font-size:10px}
+.memo-title h2{font-size:25px;line-height:1.3}
+.memo-title p{font-size:11px;line-height:1.55}
+.decision-row>span,.decision-pill{font-size:10px}
+.decision-row strong{font-size:12px}
+.memo-section h3{font-size:13px}
+.memo-section h3 span{font-size:10px}
+.evidence-list p{font-size:13px;line-height:1.6}
+.evidence-list li>span{font-size:11px}
+.memo-columns .memo-section li{font-size:11px;line-height:1.6}
+.memo-signoff{font-size:10px}
+.ai-heading h2{font-size:20px}
+.ai-heading p{font-size:11px}
+.ai-badge{font-size:10px}
+.ai-card-top>span{font-size:11px}
+.ai-card h3{font-size:13px}
+.ai-card p{font-size:13px;line-height:1.6}
+.correction-tag{font-size:9px}
+.chat-header b{font-size:14px}
+.chat-header>div:nth-child(2)>span{font-size:10px}
+.chat-context{font-size:10px}
+.assistant-message p,.user-message{font-size:12px;line-height:1.6}
+.suggestion-block>span{font-size:10px}
+.suggestion-block button{font-size:11px;line-height:1.4}
+.chat-composer textarea{font-size:12px;line-height:1.5}
+.chat-composer>div>span{font-size:10px}
+.map-popup{font-size:12px;line-height:1.45}
+.map-popup>strong{font-size:13px}
+.map-empty,.map-legend{font-size:11px}
+.upload-trigger,.upload-status{font-size:11px}
+.recharts-cartesian-axis-tick-value,.recharts-text.recharts-label{font-size:12px!important}
+
+@media(max-width:1220px){
+  .kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+@media(max-width:900px){
+  .page-heading h1{font-size:26px}
+  .quality-stat{flex-basis:190px}
+  .questions-table-head{font-size:10px}
+}
+
+@media(max-width:600px){
+  body{font-size:14px}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .topbar{height:58px}
+  .breadcrumb{font-size:12px}
+  .updated{font-size:0}
+  .page-heading h1{font-size:24px}
+  .page-heading p{font-size:13px}
+  .date-chip,.button-outline{font-size:11px}
+  .kpi-card{padding:12px 10px}
+  .kpi-top{font-size:11px}
+  .kpi-value{font-size:22px}
+  .kpi-delta{font-size:10px}
+  .insight-banner b{font-size:12px}
+  .insight-banner span{font-size:12px}
+  .insight-banner button{font-size:0}
+  .card-header h2,.halo-main h2{font-size:14px}
+  .card-header p{font-size:12px}
+  .chart-legend,.bottom-legend{font-size:10px}
+  .chart-footnote{font-size:10px}
+  .service-legend{font-size:10px}
+  .service-table thead th,.service-table tbody td{font-size:11px}
+  .service-table tbody td:first-child b{font-size:11px}
+  .footer-note{font-size:11px}
+  .economy-callout b{font-size:13px}
+  .economy-callout>div>span{font-size:12px}
+  .loss-badge{font-size:10px}
+  .segmented button{font-size:10px}
+  .allocation-copy{font-size:12px}
+  .heatmap-table th{font-size:10px}
+  .heatmap-table tbody th{font-size:12px}
+  .heat-cell b{font-size:13px}
+  .random-summary{grid-template-columns:1fr}
+  .split-labels>span,.split-labels b{font-size:10px}
+  .srm-box{border-left:0;border-top:1px solid #eceff3;padding:10px 0 0}
+  .results-table tbody td{font-size:12px}
+  .novelty-conclusion{font-size:11px}
+  .halo-main p{font-size:12px}
+  .quality-stat strong{font-size:22px}
+  .quality-stat small{font-size:11px}
+  .quality-note div span{font-size:11px}
+  .audit-table tbody td{font-size:12px}
+  .questions-intro-copy b{font-size:12px}
+  .questions-intro-copy span{font-size:11px}
+  .question-summary{grid-template-columns:36px minmax(0,1fr) 21px}
+  .q-text{font-size:12px;overflow-wrap:anywhere}
+  .q-answer{font-size:12px}
+  .questions-foot{font-size:10px}
+  .memo-title h2{font-size:21px}
+  .memo-title p{font-size:11px}
+  .decision-row strong{font-size:12px}
+  .evidence-list p{font-size:12px}
+  .memo-columns .memo-section li{font-size:11px}
+  .ai-card h3{font-size:12px}
+  .ai-card p{font-size:12px}
+  .ai-heading h2{font-size:18px}
+  .map-legend{font-size:10px}
+  .upload-trigger{font-size:0}
+}
+
+@media(max-width:320px){
+  body{min-width:0}
+}

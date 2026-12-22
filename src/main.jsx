@@ -195,14 +195,14 @@ function App() {
       const contribution = model.experiment.results[3];
       return `Free delivery changed night conversion by ${(conversion.lift * 100).toFixed(1)}% (p=${formatP(conversion.pValue)}). Contribution per assigned user changed by ${currency(contribution.lift, 2)} versus control for the selected cohort.`;
     }
-    if (/margin|profit|profitable/.test(lower)) {
-      return `Night contribution is ${currency(model.night.contributionPerOrder, 2)} per order across ${formatCount(model.night.deliveredOrders)} deliveries. Day contribution is ${currency(model.day.contributionPerOrder, 2)} per order.`;
-    }
     if (/mumbai|worst|city/.test(lower)) {
       const cityResult = model.worstCity;
       return cityResult
         ? `${cityResult.city} is the lowest-margin city in this view at ${currency(cityResult.night.contributionPerOrder, 2)} per night order, with ${percentage(cityResult.night.onTimeRate)} on-time delivery.`
         : "There are no delivered orders in the current filter selection.";
+    }
+    if (/margin|profit|profitable/.test(lower)) {
+      return `Night contribution is ${currency(model.night.contributionPerOrder, 2)} per order across ${formatCount(model.night.deliveredOrders)} deliveries. Day contribution is ${currency(model.day.contributionPerOrder, 2)} per order.`;
     }
     return `The current view contains ${formatCount(model.total.deliveredOrders)} delivered orders and ${shortCurrency(model.total.netGmv)} in net GMV. Night contribution is ${currency(model.night.contributionPerOrder, 2)} per order.`;
   };

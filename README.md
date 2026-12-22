@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-Create a production build with `npm run build`, then preview it with `npm run preview`.
+Run the analytics regression tests with `npm test`. Create a production build with `npm run build`, then preview it with `npm run preview`.
 
 ## Update the data
 
