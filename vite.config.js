@@ -14,6 +14,7 @@ export default defineConfig({
             path.includes("/node_modules/victory-vendor/")
           ) return "charts";
           if (/\/node_modules\/(react|react-dom|react-is|scheduler)\//.test(path)) return "react-vendor";
+          if (/\/node_modules\/(leaflet|react-leaflet|@react-leaflet)\//.test(path)) return "map-vendor";
           if (path.includes("/node_modules/lucide-react/")) return "icons";
         },
       },
