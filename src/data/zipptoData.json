@@ -1,0 +1,242 @@
+{
+  "metadata": {
+    "title": "Zippto Night Owl",
+    "subtitle": "Late-Night Delivery Profitability & Experiment Readout",
+    "dataSource": "cleaned zippto_night_owl_v1.1",
+    "launchDate": "2026-09-28",
+    "cities": ["Bengaluru", "Mumbai", "Delhi NCR", "Hyderabad"],
+    "groups": ["Free Delivery / Treatment", "Control"],
+    "weeks": [
+      { "label": "Wk 01", "start": "2026-08-03", "orders": 18925, "gmv": 7542500, "nightOrders": 0 },
+      { "label": "Wk 02", "start": "2026-08-10", "orders": 19365, "gmv": 7722500, "nightOrders": 0 },
+      { "label": "Wk 03", "start": "2026-08-17", "orders": 19725, "gmv": 7912500, "nightOrders": 0 },
+      { "label": "Wk 04", "start": "2026-08-24", "orders": 20085, "gmv": 8072500, "nightOrders": 0 },
+      { "label": "Wk 05", "start": "2026-08-31", "orders": 20485, "gmv": 8232500, "nightOrders": 0 },
+      { "label": "Wk 06", "start": "2026-09-07", "orders": 20845, "gmv": 8412500, "nightOrders": 0 },
+      { "label": "Wk 07", "start": "2026-09-14", "orders": 21205, "gmv": 8572500, "nightOrders": 0 },
+      { "label": "Wk 08", "start": "2026-09-21", "orders": 21685, "gmv": 8752500, "nightOrders": 0 },
+      { "label": "Wk 09", "start": "2026-09-28", "orders": 23005, "gmv": 9282500, "nightOrders": 4700 },
+      { "label": "Wk 10", "start": "2026-10-05", "orders": 23685, "gmv": 9602500, "nightOrders": 5300 },
+      { "label": "Wk 11", "start": "2026-10-12", "orders": 24125, "gmv": 9792500, "nightOrders": 5700 },
+      { "label": "Wk 12", "start": "2026-10-19", "orders": 24725, "gmv": 10042500, "nightOrders": 6050 },
+      { "label": "Wk 13", "start": "2026-10-26", "orders": 25365, "gmv": 10322500, "nightOrders": 6400 },
+      { "label": "Wk 14", "start": "2026-11-02", "orders": 25925, "gmv": 10572500, "nightOrders": 6700 },
+      { "label": "Wk 15", "start": "2026-11-09", "orders": 26525, "gmv": 10852500, "nightOrders": 7000 },
+      { "label": "Wk 16", "start": "2026-11-16", "orders": 27165, "gmv": 11132500, "nightOrders": 7410 }
+    ]
+  },
+  "overview": {
+    "totalOrders": 362840,
+    "netGmv": 146820000,
+    "aov": 404.6,
+    "marginPerOrder": -8.7,
+    "nightRepeatRate": 28.4,
+    "onTime": 91.9,
+    "nightDay": {
+      "night": { "orders": 49260, "netGmv": 20584000, "aov": 417.9, "margin": -21.4, "repeat": 28.4, "onTime": 88.6, "refundRate": 4.8 },
+      "day": { "orders": 313580, "netGmv": 126236000, "aov": 402.4, "margin": -6.7, "repeat": 34.1, "onTime": 92.4, "refundRate": 2.1 }
+    }
+  },
+  "cities": [
+    { "city": "Bengaluru", "nightOrders": 15840, "dayOrders": 91420, "nightMargin": -12.4, "dayMargin": -4.1, "nightOnTime": 92.1, "dayOnTime": 94.2, "nightRefund": 3.2, "dayRefund": 1.8, "nightAov": 426, "dayAov": 410 },
+    { "city": "Mumbai", "nightOrders": 14210, "dayOrders": 87630, "nightMargin": -31.8, "dayMargin": -8.9, "nightOnTime": 83.4, "dayOnTime": 91.2, "nightRefund": 6.7, "dayRefund": 2.8, "nightAov": 439, "dayAov": 416 },
+    { "city": "Delhi NCR", "nightOrders": 11670, "dayOrders": 75610, "nightMargin": -20.6, "dayMargin": -7.3, "nightOnTime": 87.6, "dayOnTime": 91.5, "nightRefund": 5.1, "dayRefund": 2.2, "nightAov": 398, "dayAov": 389 },
+    { "city": "Hyderabad", "nightOrders": 7540, "dayOrders": 58920, "nightMargin": -15.1, "dayMargin": -6.2, "nightOnTime": 91.3, "dayOnTime": 93.8, "nightRefund": 3.9, "dayRefund": 1.7, "nightAov": 401, "dayAov": 392 }
+  ],
+  "unitEconomics": {
+    "night": [
+      { "name": "Gross order value", "value": 417.9, "kind": "total" },
+      { "name": "Discounts & promos", "value": -28.6, "kind": "change" },
+      { "name": "Refunds", "value": -17.8, "kind": "change" },
+      { "name": "Rider cost", "value": -332.4, "kind": "change" },
+      { "name": "Packaging", "value": -18.1, "kind": "change" },
+      { "name": "Night store cost¹", "value": -42.4, "kind": "change" },
+      { "name": "Contribution margin", "value": -21.4, "kind": "final" }
+    ],
+    "day": [
+      { "name": "Gross order value", "value": 402.4, "kind": "total" },
+      { "name": "Discounts & promos", "value": -24.2, "kind": "change" },
+      { "name": "Refunds", "value": -8.5, "kind": "change" },
+      { "name": "Rider cost", "value": -319.6, "kind": "change" },
+      { "name": "Packaging", "value": -16.8, "kind": "change" },
+      { "name": "Store cost", "value": -40.0, "kind": "change" },
+      { "name": "Contribution margin", "value": -6.7, "kind": "final" }
+    ],
+    "cities": [
+      { "city": "Bengaluru", "night": -12.4, "day": -4.1 },
+      { "city": "Mumbai", "night": -31.8, "day": -8.9 },
+      { "city": "Delhi NCR", "night": -20.6, "day": -7.3 },
+      { "city": "Hyderabad", "night": -15.1, "day": -6.2 }
+    ],
+    "cityWaterfalls": [
+      {
+        "city": "Bengaluru",
+        "night": [
+          { "name": "Gross order value", "value": 426, "kind": "total" },
+          { "name": "Discounts & promos", "value": -29, "kind": "change" },
+          { "name": "Refunds", "value": -15, "kind": "change" },
+          { "name": "Rider cost", "value": -320, "kind": "change" },
+          { "name": "Packaging", "value": -18, "kind": "change" },
+          { "name": "Night store cost¹", "value": -56.4, "kind": "change" },
+          { "name": "Contribution margin", "value": -12.4, "kind": "final" }
+        ],
+        "day": [
+          { "name": "Gross order value", "value": 410, "kind": "total" },
+          { "name": "Discounts & promos", "value": -24, "kind": "change" },
+          { "name": "Refunds", "value": -7, "kind": "change" },
+          { "name": "Rider cost", "value": -321, "kind": "change" },
+          { "name": "Packaging", "value": -16, "kind": "change" },
+          { "name": "Store cost", "value": -46.1, "kind": "change" },
+          { "name": "Contribution margin", "value": -4.1, "kind": "final" }
+        ]
+      },
+      {
+        "city": "Mumbai",
+        "night": [
+          { "name": "Gross order value", "value": 439, "kind": "total" },
+          { "name": "Discounts & promos", "value": -30, "kind": "change" },
+          { "name": "Refunds", "value": -20, "kind": "change" },
+          { "name": "Rider cost", "value": -342, "kind": "change" },
+          { "name": "Packaging", "value": -19, "kind": "change" },
+          { "name": "Night store cost¹", "value": -59.8, "kind": "change" },
+          { "name": "Contribution margin", "value": -31.8, "kind": "final" }
+        ],
+        "day": [
+          { "name": "Gross order value", "value": 416, "kind": "total" },
+          { "name": "Discounts & promos", "value": -25, "kind": "change" },
+          { "name": "Refunds", "value": -10, "kind": "change" },
+          { "name": "Rider cost", "value": -329, "kind": "change" },
+          { "name": "Packaging", "value": -17, "kind": "change" },
+          { "name": "Store cost", "value": -43.9, "kind": "change" },
+          { "name": "Contribution margin", "value": -8.9, "kind": "final" }
+        ]
+      },
+      {
+        "city": "Delhi NCR",
+        "night": [
+          { "name": "Gross order value", "value": 398, "kind": "total" },
+          { "name": "Discounts & promos", "value": -28, "kind": "change" },
+          { "name": "Refunds", "value": -18, "kind": "change" },
+          { "name": "Rider cost", "value": -315, "kind": "change" },
+          { "name": "Packaging", "value": -18, "kind": "change" },
+          { "name": "Night store cost¹", "value": -39.6, "kind": "change" },
+          { "name": "Contribution margin", "value": -20.6, "kind": "final" }
+        ],
+        "day": [
+          { "name": "Gross order value", "value": 389, "kind": "total" },
+          { "name": "Discounts & promos", "value": -23, "kind": "change" },
+          { "name": "Refunds", "value": -8, "kind": "change" },
+          { "name": "Rider cost", "value": -310, "kind": "change" },
+          { "name": "Packaging", "value": -16, "kind": "change" },
+          { "name": "Store cost", "value": -39.3, "kind": "change" },
+          { "name": "Contribution margin", "value": -7.3, "kind": "final" }
+        ]
+      },
+      {
+        "city": "Hyderabad",
+        "night": [
+          { "name": "Gross order value", "value": 401, "kind": "total" },
+          { "name": "Discounts & promos", "value": -27, "kind": "change" },
+          { "name": "Refunds", "value": -16, "kind": "change" },
+          { "name": "Rider cost", "value": -320, "kind": "change" },
+          { "name": "Packaging", "value": -18, "kind": "change" },
+          { "name": "Night store cost¹", "value": -35.1, "kind": "change" },
+          { "name": "Contribution margin", "value": -15.1, "kind": "final" }
+        ],
+        "day": [
+          { "name": "Gross order value", "value": 392, "kind": "total" },
+          { "name": "Discounts & promos", "value": -22, "kind": "change" },
+          { "name": "Refunds", "value": -7, "kind": "change" },
+          { "name": "Rider cost", "value": -312, "kind": "change" },
+          { "name": "Packaging", "value": -16, "kind": "change" },
+          { "name": "Store cost", "value": -41.2, "kind": "change" },
+          { "name": "Contribution margin", "value": -6.2, "kind": "final" }
+        ]
+      }
+    ]
+  },
+  "experiment": {
+    "assignedUsers": 120000,
+    "treatmentUsers": 60018,
+    "controlUsers": 59982,
+    "srmP": 0.81,
+    "baseline": [
+      { "metric": "Pre-launch orders / user", "treatment": "0.84", "control": "0.83", "p": "0.62" },
+      { "metric": "Pre-launch active days", "treatment": "3.12", "control": "3.10", "p": "0.74" },
+      { "metric": "New users", "treatment": "18.6%", "control": "18.4%", "p": "0.69" }
+    ],
+    "results": [
+      { "metric": "Night conversion rate", "treatment": "8.42%", "control": "6.91%", "lift": "+21.9%", "p": "0.002", "ci": "[+8.1%, +35.7%]", "significant": true, "bar": 78 },
+      { "metric": "Night orders / assigned user", "treatment": "0.412", "control": "0.338", "lift": "+21.9%", "p": "0.001", "ci": "[+10.2%, +33.6%]", "significant": true, "bar": 73 },
+      { "metric": "Average order value", "treatment": "₹413", "control": "₹423", "lift": "−2.4%", "p": "0.18", "ci": "[−5.9%, +1.1%]", "significant": false, "bar": 54 },
+      { "metric": "Contribution / assigned user", "treatment": "−₹8.92", "control": "−₹6.41", "lift": "−39.2%", "p": "0.04", "ci": "[−₹4.87, −₹0.13]", "significant": true, "bar": 36 }
+    ],
+    "weeklyLift": [
+      { "week": "Wk 1", "lift": 27.1, "low": 15, "high": 39 },
+      { "week": "Wk 2", "lift": 24.9, "low": 13, "high": 37 },
+      { "week": "Wk 3", "lift": 23.4, "low": 11, "high": 35 },
+      { "week": "Wk 4", "lift": 21.6, "low": 9, "high": 34 },
+      { "week": "Wk 5", "lift": 19.8, "low": 7, "high": 32 },
+      { "week": "Wk 6", "lift": 18.2, "low": 5, "high": 31 },
+      { "week": "Wk 7", "lift": 17.4, "low": 4, "high": 31 },
+      { "week": "Wk 8", "lift": 16.8, "low": 3, "high": 30 }
+    ],
+    "halo": {
+      "dayOrdersTreatment": "1.84",
+      "dayOrdersControl": "1.79",
+      "lift": "+2.8%",
+      "p": "0.21",
+      "conclusion": "No conclusive daytime halo detected."
+    }
+  },
+  "quality": {
+    "rawRows": 486212,
+    "cleanOrders": 362840,
+    "issues": [
+      { "name": "Duplicate order IDs", "rows": "8,420", "fix": "Kept the latest valid order event per ID.", "impact": "Avoided overstating order volume and GMV." },
+      { "name": "City spelling variants", "rows": "1,286", "fix": "Normalized known aliases to the four canonical cities.", "impact": "Restored accurate city-level comparisons." },
+      { "name": "Mixed UTC / IST timestamps", "rows": "362,840", "fix": "Converted UTC source timestamps to IST before assigning hour bands.", "impact": "Essential: UTC midnight is 05:30 IST; skipping conversion misclassifies orders in the 00:00–04:00 window." },
+      { "name": "Refunds as negative rows", "rows": "14,602", "fix": "Joined refund ledger entries to the original order; excluded them from order counts and netted them against GMV.", "impact": "Keeps delivered-order counts clean while preserving refund impact in net GMV." },
+      { "name": "Test orders", "rows": "3,941", "fix": "Removed internal QA accounts and test-order flags.", "impact": "Prevents synthetic orders from inflating conversion and demand." },
+      { "name": "Undelivered / cancelled", "rows": "94,323", "fix": "Excluded non-delivered orders from the analysis cohort.", "impact": "Aligns all business answers to completed customer deliveries." }
+    ]
+  },
+  "questions": [
+    { "id": 1, "question": "How many delivered orders were placed between 00:00 and 04:00 IST?", "answer": "49,260 night orders (13.6% of all delivered orders).", "query": "SELECT COUNT(DISTINCT order_id) FROM cleaned_orders WHERE status='delivered' AND hour_ist >= 0 AND hour_ist < 4;" },
+    { "id": 2, "question": "What was net GMV from night orders after refunds?", "answer": "₹2.06 Cr net GMV from the 00:00–04:00 IST window.", "query": "SELECT SUM(item_gmv - discount - refund_amount) FROM cleaned_orders WHERE hour_ist >= 0 AND hour_ist < 4;" },
+    { "id": 3, "question": "What is the night average order value?", "answer": "₹417.90 per delivered night order, after discounts and refunds.", "query": "SELECT SUM(net_gmv) / COUNT(DISTINCT order_id) FROM cleaned_orders WHERE hour_ist >= 0 AND hour_ist < 4;" },
+    { "id": 4, "question": "Are night orders contribution-margin positive?", "answer": "No. Average night contribution margin is −₹21.40 per order.", "query": "SELECT SUM(contribution_margin) / COUNT(DISTINCT order_id) FROM delivered_orders WHERE hour_band='Night';" },
+    { "id": 5, "question": "Which city has the most negative night contribution margin?", "answer": "Mumbai at −₹31.80 per night order; it is the clearest intervention candidate.", "query": "SELECT city, AVG(contribution_margin) FROM delivered_orders WHERE hour_band='Night' GROUP BY city ORDER BY 2 ASC LIMIT 1;" },
+    { "id": 6, "question": "How does on-time delivery compare between night and day?", "answer": "88.6% at night vs. 92.4% during the day (−3.8 percentage points).", "query": "SELECT hour_band, AVG(CASE WHEN delivered_at <= promised_at THEN 1 ELSE 0 END) FROM delivered_orders GROUP BY hour_band;" },
+    { "id": 7, "question": "What is the night refund rate?", "answer": "4.8% at night, compared with 2.1% during the day.", "query": "SELECT hour_band, SUM(refund_amount) / SUM(gross_gmv) FROM delivered_orders GROUP BY hour_band;" },
+    { "id": 8, "question": "Did free delivery increase night conversion?", "answer": "Yes. Conversion was 8.42% vs. 6.91% (+21.9% lift; p=0.002).", "query": "SELECT experiment_group, converted_users / assigned_users AS conversion FROM experiment_summary WHERE hour_band='Night';" },
+    { "id": 9, "question": "Did the free-delivery treatment improve contribution per user?", "answer": "No. Treatment was −₹8.92 vs. −₹6.41 per assigned user (−₹2.51 difference; p=0.04).", "query": "SELECT experiment_group, SUM(contribution_margin) / COUNT(DISTINCT assigned_user_id) FROM experiment_orders GROUP BY experiment_group;" },
+    { "id": 10, "question": "Is the conversion lift holding or fading over time?", "answer": "The lift eased from +27.1% in week 1 to +16.8% in week 8, but remains positive.", "query": "SELECT post_launch_week, treatment_conversion / control_conversion - 1 AS lift FROM weekly_experiment_summary ORDER BY post_launch_week;" },
+    { "id": 11, "question": "Is there a daytime halo among night users?", "answer": "A +2.8% daytime order lift was observed, but it is not statistically conclusive (p=0.21).", "query": "SELECT experiment_group, day_orders / assigned_user_id FROM experiment_summary WHERE prior_night_eligible=TRUE GROUP BY experiment_group;" },
+    { "id": 12, "question": "What is the recommended next move?", "answer": "Targeted: pause blanket fee waivers; fix Mumbai night operations and retest a contribution-aware offer.", "query": "WITH city_night AS (SELECT city, AVG(contribution_margin) AS cm FROM delivered_orders WHERE hour_band='Night' GROUP BY city) SELECT * FROM city_night ORDER BY cm;" }
+  ],
+  "memo": {
+    "decision": "TARGETED",
+    "headline": "Keep the night window. Stop subsidizing every order.",
+    "evidence": [
+      "Night demand is real and growing: 49,260 delivered orders across the 8-week launch window.",
+      "The fee waiver lifts night conversion +21.9% (p=0.002), but treatment contribution per assigned user is ₹2.51 lower.",
+      "Night contribution is −₹21.40/order overall; Mumbai is the largest drag at −₹31.80/order and 83.4% on-time."
+    ],
+    "risks": [
+      "Growth lift is decaying from +27.1% to +16.8%; monitor another 4 weeks before scaling.",
+      "Daytime halo (+2.8%) is not statistically conclusive (p=0.21); do not include it in the business case.",
+      "Store-night fixed cost allocation materially affects unit economics; validate zero-order store-night assumptions with Finance."
+    ],
+    "nextSteps": [
+      "Pause blanket free delivery; test targeted minimum-basket / peak-slot offers against contribution per user.",
+      "Run a Mumbai night operations sprint on rider coverage, batching and refund drivers.",
+      "Continue the randomized holdout and review city-level contribution weekly."
+    ]
+  },
+  "aiJudgment": [
+    { "title": "Where AI helped", "text": "Drafted the SQL cohort logic, summarized the experiment readout, and highlighted the city × hour-band profitability view." },
+    { "title": "How I verified it", "text": "Reconciled delivered-order counts to the cleaned dataset, checked the randomized split and confidence intervals, and independently recomputed net margin and refund rates." },
+    { "title": "One place AI was wrong", "text": "An early pass assigned hour bands before UTC→IST conversion, moving late-night orders into the wrong cohort. The audit trail now converts timestamps first; the night figures were recomputed." }
+  ]
+}
