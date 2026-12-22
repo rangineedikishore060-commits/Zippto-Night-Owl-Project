@@ -113,7 +113,7 @@ Answers below use the post-launch window (Wk 09 (2026-09-28) – Wk 16 (2026-11-
 | Q5 | Which city has the most negative night contribution margin? | Mumbai has the lowest night contribution at ₹35.37 loss per order. | `src/data/zipptoData.json` → `questions[4].query` |
 | Q6 | How does on-time delivery compare between night and day? | 88.4% at night vs. 92.6% by day. | `src/data/zipptoData.json` → `questions[5].query` |
 | Q7 | What is the night refund rate? | 4.8% at night vs. 2.2% by day. | `src/data/zipptoData.json` → `questions[6].query` |
-| Q8 | Did free delivery increase night conversion? | Free delivery changed night conversion by 21.3% (p=0.000). | `src/data/zipptoData.json` → `questions[7].query` |
+| Q8 | Did the free-delivery treatment increase night conversion? | Free delivery changed night conversion by 21.3% (p=0.000). | `src/data/zipptoData.json` → `questions[7].query` |
 | Q9 | Did the free-delivery treatment improve contribution per user? | Treatment contribution per assigned user differs by ₹4.6 loss vs. control. | `src/data/zipptoData.json` → `questions[8].query` |
 | Q10 | Is the conversion lift holding or fading over time? | Weekly conversion lift moved from 27.2% to 16.8%. | `src/data/zipptoData.json` → `questions[9].query` |
 | Q11 | Is there a daytime halo among night users? | Daytime order lift was 0.0% (p=0.963). | `src/data/zipptoData.json` → `questions[10].query` |
@@ -124,73 +124,117 @@ Answers below use the post-launch window (Wk 09 (2026-09-28) – Wk 16 (2026-11-
 **Q1. How many delivered orders were placed between 00:00 and 04:00 IST?**
 
 ```sql
-SELECT COUNT(DISTINCT order_id) FROM cleaned_orders WHERE status='delivered' AND hour_ist >= 0 AND hour_ist < 4;
+SELECT COUNT(DISTINCT order_id) AS delivered_night_orders
+FROM cleaned_orders
+WHERE status = 'delivered' AND hour_ist >= 0 AND hour_ist < 4;
 ```
 
 **Q2. What was net GMV from night orders after refunds?**
 
 ```sql
-SELECT SUM(item_gmv - discount - refund_amount) FROM cleaned_orders WHERE hour_ist >= 0 AND hour_ist < 4;
+SELECT SUM(item_gmv - discount - refund_amount) AS net_gmv_inr
+FROM cleaned_orders
+WHERE hour_ist >= 0 AND hour_ist < 4;
 ```
 
 **Q3. What is the night average order value?**
 
 ```sql
-SELECT SUM(net_gmv) / COUNT(DISTINCT order_id) FROM cleaned_orders WHERE hour_ist >= 0 AND hour_ist < 4;
+SELECT SUM(net_gmv) / NULLIF(COUNT(DISTINCT order_id), 0) AS night_aov_inr
+FROM cleaned_orders
+WHERE hour_ist >= 0 AND hour_ist < 4;
 ```
 
 **Q4. Are night orders contribution-margin positive?**
 
 ```sql
-SELECT SUM(contribution_margin) / COUNT(DISTINCT order_id) FROM delivered_orders WHERE hour_band='Night';
+SELECT SUM(contribution_margin) / NULLIF(COUNT(DISTINCT order_id), 0) AS contribution_per_order_inr
+FROM delivered_orders
+WHERE hour_band = 'Night';
 ```
 
 **Q5. Which city has the most negative night contribution margin?**
 
 ```sql
-SELECT city, AVG(contribution_margin) FROM delivered_orders WHERE hour_band='Night' GROUP BY city ORDER BY 2 ASC LIMIT 1;
+SELECT city,
+       SUM(contribution_margin) / NULLIF(COUNT(DISTINCT order_id), 0) AS contribution_per_order_inr
+FROM delivered_orders
+WHERE hour_band = 'Night'
+GROUP BY city
+ORDER BY contribution_per_order_inr ASC
+LIMIT 1;
 ```
 
 **Q6. How does on-time delivery compare between night and day?**
 
 ```sql
-SELECT hour_band, AVG(CASE WHEN delivered_at <= promised_at THEN 1 ELSE 0 END) FROM delivered_orders GROUP BY hour_band;
+SELECT hour_band,
+       AVG(CASE WHEN delivered_at <= promised_at THEN 1.0 ELSE 0.0 END) AS on_time_rate
+FROM delivered_orders
+GROUP BY hour_band;
 ```
 
 **Q7. What is the night refund rate?**
 
 ```sql
-SELECT hour_band, SUM(refund_amount) / SUM(gross_gmv) FROM delivered_orders GROUP BY hour_band;
+SELECT hour_band,
+       SUM(refund_amount) / NULLIF(SUM(gross_gmv), 0) AS refunded_gmv_rate
+FROM delivered_orders
+GROUP BY hour_band;
 ```
 
-**Q8. Did free delivery increase night conversion?**
+**Q8. Did the free-delivery treatment increase night conversion?**
 
 ```sql
-SELECT experiment_group, converted_users / assigned_users AS conversion FROM experiment_summary WHERE hour_band='Night';
+SELECT experiment_group,
+       SUM(converted_users) / NULLIF(SUM(assigned_users), 0) AS conversion_rate
+FROM experiment_summary
+WHERE hour_band = 'Night'
+GROUP BY experiment_group;
 ```
 
 **Q9. Did the free-delivery treatment improve contribution per user?**
 
 ```sql
-SELECT experiment_group, SUM(contribution_margin) / COUNT(DISTINCT assigned_user_id) FROM experiment_orders GROUP BY experiment_group;
+SELECT experiment_group,
+       SUM(contribution_margin) / NULLIF(COUNT(DISTINCT assigned_user_id), 0) AS contribution_per_assigned_user_inr
+FROM experiment_orders
+GROUP BY experiment_group;
 ```
 
 **Q10. Is the conversion lift holding or fading over time?**
 
 ```sql
-SELECT post_launch_week, treatment_conversion / control_conversion - 1 AS lift FROM weekly_experiment_summary ORDER BY post_launch_week;
+SELECT post_launch_week,
+       treatment_conversion / NULLIF(control_conversion, 0) - 1 AS relative_lift
+FROM weekly_experiment_summary
+ORDER BY post_launch_week;
 ```
 
 **Q11. Is there a daytime halo among night users?**
 
 ```sql
-SELECT experiment_group, day_orders / assigned_user_id FROM experiment_summary WHERE prior_night_eligible=TRUE GROUP BY experiment_group;
+SELECT experiment_group,
+       SUM(day_orders) / NULLIF(SUM(assigned_users), 0) AS day_orders_per_assigned_user
+FROM experiment_summary
+WHERE prior_night_eligible = TRUE
+GROUP BY experiment_group;
 ```
 
 **Q12. What is the recommended next move?**
 
 ```sql
-WITH city_night AS (SELECT city, AVG(contribution_margin) AS cm FROM delivered_orders WHERE hour_band='Night' GROUP BY city) SELECT * FROM city_night ORDER BY cm;
+WITH city_night AS (
+    SELECT city,
+           SUM(contribution_margin) / NULLIF(COUNT(DISTINCT order_id), 0) AS cm
+    FROM delivered_orders
+    WHERE hour_band = 'Night'
+    GROUP BY city
+)
+SELECT city, cm
+FROM city_night
+ORDER BY cm ASC
+LIMIT 1;
 ```
 
 **Query interpretation note (Q7):** the dashboard answer is refunded-order incidence (`refundedOrders / deliveredOrders`). The stored SQL shown above computes refund amount divided by gross GMV instead. These are different refund metrics; use the displayed answer for the dashboard definition, and reconcile the SQL if the intended KPI is refund-value rate.
@@ -233,7 +277,7 @@ WITH city_night AS (SELECT city, AVG(contribution_margin) AS cm FROM delivered_o
 
 **Novelty read:** relative lift moved from 27.2% to 16.8% across the eight post-launch weeks; the lift eased but remained positive.
 
-**Daytime halo:** treatment 1.260 versus control 1.260 day orders per assigned user; relative lift 0.0%, p=0.963. Not statistically significant at α=0.05.
+**Daytime halo:** treatment 1.260 versus control 1.260 day orders per assigned user; relative lift 0.0%, p=0.963. Not statistically significant at α = 0.05.
 
 **Statistical note:** p-values and 95% intervals reproduce the dashboard’s normal-approximation tests using the available bucket aggregates and variance inputs. Treat them as model-based estimates; validate against user-level randomized data before making causal or financial commitments.
 

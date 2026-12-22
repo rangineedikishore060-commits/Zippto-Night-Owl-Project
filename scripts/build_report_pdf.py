@@ -6,6 +6,7 @@ from __future__ import annotations
 import html
 import json
 import re
+import sqlite3
 import subprocess
 import sys
 from datetime import date, timedelta
@@ -114,6 +115,49 @@ def rupees_cr(value: float) -> str:
 
 def count(value: float) -> str:
     return indian_number(value)
+
+
+def question_label(question: dict) -> str:
+    return f"Q{int(question['id'])}"
+
+
+def validate_questions(questions: list[dict]) -> None:
+    expected_ids = list(range(1, 13))
+    actual_ids = [question.get("id") for question in questions]
+    if actual_ids != expected_ids:
+        raise RuntimeError(f"Expected question IDs {expected_ids}, received {actual_ids}.")
+
+    required_fragments = {
+        2: ("sum(item_gmv",),
+        6: ("delivered_at <= promised_at",),
+        7: ("sum(refund_amount)", "sum(gross_gmv)"),
+        12: ("select city, cm", "order by cm asc"),
+    }
+    connection = sqlite3.connect(":memory:")
+    try:
+        for statement in (
+            "CREATE TABLE cleaned_orders (order_id TEXT, status TEXT, hour_ist INTEGER, item_gmv REAL, discount REAL, refund_amount REAL, net_gmv REAL)",
+            "CREATE TABLE delivered_orders (order_id TEXT, hour_band TEXT, city TEXT, contribution_margin REAL, delivered_at TEXT, promised_at TEXT, refund_amount REAL, gross_gmv REAL)",
+            "CREATE TABLE experiment_summary (experiment_group TEXT, converted_users REAL, assigned_users REAL, hour_band TEXT, day_orders REAL, prior_night_eligible INTEGER)",
+            "CREATE TABLE experiment_orders (experiment_group TEXT, contribution_margin REAL, assigned_user_id TEXT)",
+            "CREATE TABLE weekly_experiment_summary (post_launch_week TEXT, treatment_conversion REAL, control_conversion REAL)",
+        ):
+            connection.execute(statement)
+
+        for question in questions:
+            label = question_label(question)
+            query = question["query"].strip()
+            normalized = " ".join(query.lower().split())
+            if not query.endswith(";"):
+                raise RuntimeError(f"{label} SQL query is missing its terminating semicolon.")
+            if any(fragment not in normalized for fragment in required_fragments.get(question["id"], ())):
+                raise RuntimeError(f"{label} SQL query is missing a required expression.")
+            try:
+                connection.execute(f"EXPLAIN {query}")
+            except sqlite3.Error as error:
+                raise RuntimeError(f"{label} SQL query is invalid: {error}") from error
+    finally:
+        connection.close()
 
 
 def percent(value: float, decimals: int = 1, signed: bool = False) -> str:
@@ -340,7 +384,7 @@ def markdown_report(ctx: dict) -> str:
     ])
     for question, answer in zip(ctx["questions"], post["questions"]):
         lines.append(
-            f"| Q{question['id']} | {question['question']} | {answer['answer']} "
+            f"| {question_label(question)} | {question['question']} | {answer['answer']} "
             f"| `src/data/zipptoData.json` → `questions[{question['id'] - 1}].query` |"
         )
     lines.extend([
@@ -350,7 +394,7 @@ def markdown_report(ctx: dict) -> str:
     ])
     for question in ctx["questions"]:
         lines.extend([
-            f"**Q{question['id']}. {question['question']}**",
+            f"**{question_label(question)}. {question['question']}**",
             "",
             "```sql",
             question["query"],
@@ -416,7 +460,7 @@ def markdown_report(ctx: dict) -> str:
         "",
         f"**Novelty read:** relative lift moved from {experiment['weeklyLift'][0]['lift']:.1f}% to {experiment['weeklyLift'][-1]['lift']:.1f}% across the eight post-launch weeks; the lift eased but remained positive.",
         "",
-        f"**Daytime halo:** treatment {halo['firstRate']:.3f} versus control {halo['secondRate']:.3f} day orders per assigned user; relative lift {percent(halo_lift, signed=True)}, p={p_value(halo['pValue'])}. {'Statistically significant' if halo['pValue'] < 0.05 else 'Not statistically significant'} at α=0.05.",
+        f"**Daytime halo:** treatment {halo['firstRate']:.3f} versus control {halo['secondRate']:.3f} day orders per assigned user; relative lift {percent(halo_lift, signed=True)}, p={p_value(halo['pValue'])}. {'Statistically significant' if halo['pValue'] < 0.05 else 'Not statistically significant'} at α = 0.05.",
         "",
         "**Statistical note:** p-values and 95% intervals reproduce the dashboard’s normal-approximation tests using the available bucket aggregates and variance inputs. Treat them as model-based estimates; validate against user-level randomized data before making causal or financial commitments.",
         "",
@@ -841,7 +885,7 @@ def questions_page(ctx: dict, styles: dict) -> list:
     ]]
     for question, answer in zip(ctx["questions"], ctx["post"]["questions"]):
         rows.append([
-            para(f"Q{question['id']}", styles["tiny"]),
+            para(question_label(question), styles["tiny"]),
             para(html.escape(question["question"]), styles["tiny"]),
             para(html.escape(answer["answer"]), styles["tiny"]),
             para(f"zipptoData.json<br/>questions[{question['id'] - 1}].query", styles["tiny"]),
@@ -863,7 +907,7 @@ def questions_page(ctx: dict, styles: dict) -> list:
     ]
     for question in ctx["questions"]:
         block = [
-            para(f"<b>Q{question['id']}. {html.escape(question['question'])}</b>", styles["small"]),
+            para(f"<b>{question_label(question)}. {html.escape(question['question'])}</b>", styles["small"]),
             para(html.escape(question["query"]), styles["code"]),
             Spacer(1, 2 * mm),
         ]
@@ -931,7 +975,7 @@ def experiment_page(ctx: dict, styles: dict) -> list:
             f"to {experiment['weeklyLift'][-1]['lift']:.1f}% but remained positive. "
             f"<b>Daytime halo:</b> treatment {halo['firstRate']:.3f} vs "
             f"control {halo['secondRate']:.3f} day orders per assigned user, lift {percent(halo_lift, signed=True)}, p={p_value(halo['pValue'])}; "
-            f"{'significant' if halo['pValue'] < 0.05 else 'not significant'} at α=0.05.",
+            f"{'significant' if halo['pValue'] < 0.05 else 'not significant'} at α = 0.05.",
             styles["small"],
         ),
         Spacer(1, 2 * mm),
@@ -1005,7 +1049,9 @@ def build_pdf(ctx: dict) -> None:
 def main() -> int:
     try:
         DOCS.mkdir(parents=True, exist_ok=True)
-        ctx = report_context(load_report_data())
+        data = load_report_data()
+        validate_questions(data["questions"])
+        ctx = report_context(data)
         markdown = markdown_report(ctx)
         MARKDOWN_PATH.write_text(markdown, encoding="utf-8")
         HTML_PATH.write_text(markdown_to_html(markdown), encoding="utf-8")

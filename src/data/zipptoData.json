@@ -17585,62 +17585,62 @@
     {
       "id": 1,
       "question": "How many delivered orders were placed between 00:00 and 04:00 IST?",
-      "query": "SELECT COUNT(DISTINCT order_id) FROM cleaned_orders WHERE status='delivered' AND hour_ist >= 0 AND hour_ist < 4;"
+      "query": "SELECT COUNT(DISTINCT order_id) AS delivered_night_orders\nFROM cleaned_orders\nWHERE status = 'delivered' AND hour_ist >= 0 AND hour_ist < 4;"
     },
     {
       "id": 2,
       "question": "What was net GMV from night orders after refunds?",
-      "query": "SELECT SUM(item_gmv - discount - refund_amount) FROM cleaned_orders WHERE hour_ist >= 0 AND hour_ist < 4;"
+      "query": "SELECT SUM(item_gmv - discount - refund_amount) AS net_gmv_inr\nFROM cleaned_orders\nWHERE hour_ist >= 0 AND hour_ist < 4;"
     },
     {
       "id": 3,
       "question": "What is the night average order value?",
-      "query": "SELECT SUM(net_gmv) / COUNT(DISTINCT order_id) FROM cleaned_orders WHERE hour_ist >= 0 AND hour_ist < 4;"
+      "query": "SELECT SUM(net_gmv) / NULLIF(COUNT(DISTINCT order_id), 0) AS night_aov_inr\nFROM cleaned_orders\nWHERE hour_ist >= 0 AND hour_ist < 4;"
     },
     {
       "id": 4,
       "question": "Are night orders contribution-margin positive?",
-      "query": "SELECT SUM(contribution_margin) / COUNT(DISTINCT order_id) FROM delivered_orders WHERE hour_band='Night';"
+      "query": "SELECT SUM(contribution_margin) / NULLIF(COUNT(DISTINCT order_id), 0) AS contribution_per_order_inr\nFROM delivered_orders\nWHERE hour_band = 'Night';"
     },
     {
       "id": 5,
       "question": "Which city has the most negative night contribution margin?",
-      "query": "SELECT city, AVG(contribution_margin) FROM delivered_orders WHERE hour_band='Night' GROUP BY city ORDER BY 2 ASC LIMIT 1;"
+      "query": "SELECT city,\n       SUM(contribution_margin) / NULLIF(COUNT(DISTINCT order_id), 0) AS contribution_per_order_inr\nFROM delivered_orders\nWHERE hour_band = 'Night'\nGROUP BY city\nORDER BY contribution_per_order_inr ASC\nLIMIT 1;"
     },
     {
       "id": 6,
       "question": "How does on-time delivery compare between night and day?",
-      "query": "SELECT hour_band, AVG(CASE WHEN delivered_at <= promised_at THEN 1 ELSE 0 END) FROM delivered_orders GROUP BY hour_band;"
+      "query": "SELECT hour_band,\n       AVG(CASE WHEN delivered_at <= promised_at THEN 1.0 ELSE 0.0 END) AS on_time_rate\nFROM delivered_orders\nGROUP BY hour_band;"
     },
     {
       "id": 7,
       "question": "What is the night refund rate?",
-      "query": "SELECT hour_band, SUM(refund_amount) / SUM(gross_gmv) FROM delivered_orders GROUP BY hour_band;"
+      "query": "SELECT hour_band,\n       SUM(refund_amount) / NULLIF(SUM(gross_gmv), 0) AS refunded_gmv_rate\nFROM delivered_orders\nGROUP BY hour_band;"
     },
     {
       "id": 8,
-      "question": "Did free delivery increase night conversion?",
-      "query": "SELECT experiment_group, converted_users / assigned_users AS conversion FROM experiment_summary WHERE hour_band='Night';"
+      "question": "Did the free-delivery treatment increase night conversion?",
+      "query": "SELECT experiment_group,\n       SUM(converted_users) / NULLIF(SUM(assigned_users), 0) AS conversion_rate\nFROM experiment_summary\nWHERE hour_band = 'Night'\nGROUP BY experiment_group;"
     },
     {
       "id": 9,
       "question": "Did the free-delivery treatment improve contribution per user?",
-      "query": "SELECT experiment_group, SUM(contribution_margin) / COUNT(DISTINCT assigned_user_id) FROM experiment_orders GROUP BY experiment_group;"
+      "query": "SELECT experiment_group,\n       SUM(contribution_margin) / NULLIF(COUNT(DISTINCT assigned_user_id), 0) AS contribution_per_assigned_user_inr\nFROM experiment_orders\nGROUP BY experiment_group;"
     },
     {
       "id": 10,
       "question": "Is the conversion lift holding or fading over time?",
-      "query": "SELECT post_launch_week, treatment_conversion / control_conversion - 1 AS lift FROM weekly_experiment_summary ORDER BY post_launch_week;"
+      "query": "SELECT post_launch_week,\n       treatment_conversion / NULLIF(control_conversion, 0) - 1 AS relative_lift\nFROM weekly_experiment_summary\nORDER BY post_launch_week;"
     },
     {
       "id": 11,
       "question": "Is there a daytime halo among night users?",
-      "query": "SELECT experiment_group, day_orders / assigned_user_id FROM experiment_summary WHERE prior_night_eligible=TRUE GROUP BY experiment_group;"
+      "query": "SELECT experiment_group,\n       SUM(day_orders) / NULLIF(SUM(assigned_users), 0) AS day_orders_per_assigned_user\nFROM experiment_summary\nWHERE prior_night_eligible = TRUE\nGROUP BY experiment_group;"
     },
     {
       "id": 12,
       "question": "What is the recommended next move?",
-      "query": "WITH city_night AS (SELECT city, AVG(contribution_margin) AS cm FROM delivered_orders WHERE hour_band='Night' GROUP BY city) SELECT * FROM city_night ORDER BY cm;"
+      "query": "WITH city_night AS (\n    SELECT city,\n           SUM(contribution_margin) / NULLIF(COUNT(DISTINCT order_id), 0) AS cm\n    FROM delivered_orders\n    WHERE hour_band = 'Night'\n    GROUP BY city\n)\nSELECT city, cm\nFROM city_night\nORDER BY cm ASC\nLIMIT 1;"
     }
   ],
   "aiJudgment": [
