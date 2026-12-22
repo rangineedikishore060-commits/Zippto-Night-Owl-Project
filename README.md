@@ -11,6 +11,17 @@ npm run dev
 
 Run the analytics regression tests with `npm test`. Create a production build with `npm run build`, then preview it with `npm run preview`.
 
+## Build the Round 2 report
+
+The committed report in `docs/` is generated from the same analytics engine and data used by the dashboard. With Node.js and Python available:
+
+```bash
+python -m pip install -r scripts/requirements-report.txt
+python scripts/build_report_pdf.py
+```
+
+The generator refreshes `docs/Zippto_Night_Owl_Report.md`, the printable `docs/Zippto_Night_Owl_Report.html`, and `docs/Zippto_Night_Owl_Report.pdf`. The PDF uses ReportLab; metrics and answers are computed through `src/data/analytics.js`.
+
 ## Update the data
 
 Replace the `orders` array in `src/data/zipptoData.json` to make new source data the default. Keep the `metadata`, `stores`, `auditIssues`, `questions`, and `aiJudgment` sections, or update those alongside the source data if the source changes.
